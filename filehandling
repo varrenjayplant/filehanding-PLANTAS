@@ -1,0 +1,38 @@
+# Exercise 2: Varren Jay M. Plantas - File Handling
+
+filename = "notes.txt"
+
+
+try:
+    note = input("Enter a short note/message: ")
+    with open(filename, "w") as file:
+        file.write(note + "\n")
+    print("Message saved successfully.\n")
+except Exception as e:
+    print("Error while writing to file:", e)
+
+
+try:
+    print("Reading file content:")
+    with open(filename, "r") as file:
+        content = file.read()
+        print(content)
+except FileNotFoundError:
+    print("Error: File not found.")
+except Exception as e:
+    print("Error while reading file:", e)
+
+
+try:
+    new_note = input("\nEnter another note to append: ")
+    with open(filename, "a") as file:
+        file.write(new_note + "\n")
+
+    print("\nUpdated file content:")
+    with open(filename, "r") as file:
+        updated_content = file.read()
+        print(updated_content)
+except FileNotFoundError:
+    print("Error: File not found.")
+except Exception as e:
+    print("Error while appending to file:", e)
